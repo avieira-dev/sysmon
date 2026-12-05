@@ -2,25 +2,38 @@ package main
 
 import (
 	"fmt"
+	"time"
 
+	"github.com/avieira-dev/sysmon/internal/cpu"
 	"github.com/avieira-dev/sysmon/internal/procfs"
 )
 
 func main() {
-	cpuStats, err := procfs.ReadCPUStats()
+	previousStats, err := procfs.ReadCPUStats()
 	if err != nil {
 		fmt.Println("[ERROR]", err)
 		return
 	}
 
-	fmt.Println("User:", cpuStats.User)
-	fmt.Println("Nice:", cpuStats.Nice)
-	fmt.Println("System:", cpuStats.System)
-	fmt.Println("Idle:", cpuStats.Idle)
-	fmt.Println("IOWait:", cpuStats.IOWait)
-	fmt.Println("IRQ:", cpuStats.IRQ)
-	fmt.Println("SoftIRQ:", cpuStats.SoftIRQ)
-	fmt.Println("Steal:", cpuStats.Steal)
-	fmt.Println("Guest:", cpuStats.Guest)
-	fmt.Println("GuestNice:", cpuStats.GuestNice)
+	time.Sleep(time.Second)
+
+	currentStats, err := procfs.ReadCPUStats()
+	if err != nil {
+		fmt.Println("[ERROR]", err)
+		return
+	}
+
+	usage, err := cpu.CalculateUsage(previousStats, currentStats)
+	if err != nil {
+		fmt.Println("[ERROR]", err)
+		return
+	}
+
+	fmt.Printf("CPU Usage (without IOWait): %.2f%%\n", usage.WithoutIOWait)
+
+	if usage.WithIOWaitAvailable {
+		fmt.Printf("CPU usage (with IOWait): %.2f%%\n", usage.WithIOWait)
+	} else {
+		fmt.Printf("CPU usage (with IOWait): unavailable")
+	}
 }
