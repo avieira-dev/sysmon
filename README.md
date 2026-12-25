@@ -11,21 +11,9 @@
 
 ---
 
-## Overview
-
-**Sysmon** is a Linux system monitoring tool developed in Go. Its goal is to collect, process, and present system resource information through a lightweight command-line interface.
-
-By combining low-level system information with Go's capabilities, Sysmon aims to provide a foundation for monitoring system resources and analyzing system activity.
-
-> [!WARNING]
-> **Sysmon is currently under active development.**
->
-> The project is in its early stages. Features, architecture, and interfaces may change as development progresses. Only the functionality explicitly documented as implemented should be considered available.
-
----
-
 ## Table of Contents
 
+- [Overview](#overview)
 - [Features](#features)
 - [Installation](#installation)
     - [Requirements](#requirements)
@@ -43,6 +31,19 @@ By combining low-level system information with Go's capabilities, Sysmon aims to
 - [Roadmap](#roadmap)
 - [Author](#author)
 - [License](#license)
+
+---
+
+## Overview
+
+**Sysmon** is a Linux system monitoring tool developed in Go. Its goal is to collect, process, and present system resource information through a lightweight command-line interface.
+
+By combining low-level system information with Go's capabilities, Sysmon aims to provide a foundation for monitoring system resources and analyzing system activity.
+
+> [!WARNING]
+> **Sysmon is currently under active development.**
+>
+> The project is in its early stages. Features, architecture, and interfaces may change as development progresses. Only the functionality explicitly documented as implemented should be considered available.
 
 ---
 
@@ -83,7 +84,7 @@ cd sysmon
 go build -o sysmon ./cmd/sysmon
 ```
 
-> [!NOTE]  
+> [!NOTE]
 > The executable will be generated in the project root directory.
 
 ---
@@ -120,7 +121,7 @@ CPU Usage (with IOWait): 6.07%
 
 The values above are illustrative. Actual results depend on system activity and sampling conditions.
 
-> [!NOTE]  
+> [!NOTE]
 > Starting with the first release, installation instructions will be provided to make Sysmon available as a system-wide command, allowing it to be executed from any directory in the terminal.
 
 ---
@@ -148,7 +149,7 @@ The current implementation extracts the following ten CPU counters:
 | `Guest`     | Time spent running virtual CPUs for guest operating systems.                                        |
 | `GuestNice` | Time spent running niced guest virtual CPUs.                                                        |
 
-> [!IMPORTANT]  
+> [!IMPORTANT]
 > These values represent accumulated CPU time counters, not CPU utilization percentages.
 >
 > CPU utilization is calculated by comparing two consecutive samples rather than interpreting an individual counter as a percentage.
@@ -298,7 +299,7 @@ Consequently, Sysmon handles IOWait separately from the other CPU counters:
 - `WithIOWait` is marked unavailable when the IOWait counter decreases.
 - If IOWait remains unchanged, both metrics are available and produce the same result.
 
-> [!IMPORTANT]  
+> [!IMPORTANT]
 > The CPU time counters are provided in units defined by the Linux kernel (`USER_HZ`), not directly in milliseconds. However, the utilization calculation uses differences between counters, so the time unit cancels out when calculating the percentage.
 
 For further technical details, refer to the official Linux kernel documentation:
@@ -454,7 +455,7 @@ The roadmap represents the current development vision for Sysmon. Planned featur
 | Command-line arguments and flags           | ░░░░░░░░░░░░░░░░░░░░ `0%`   |
 | Cross-distribution compatibility           | ░░░░░░░░░░░░░░░░░░░░ `0%`   |
 
-> [!NOTE]  
+> [!NOTE]
 > The roadmap is subject to change as the project evolves. Features and topics may be added, modified, or removed at any time.
 
 ---
